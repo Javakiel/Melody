@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Melody</title>
+<style>
+:root{--bg:#f6f1e8;--card:#fffdf8;--ink:#241c15;--mut:#6f6255;--acc:#a8471f;--line:#e0d5c4}
+@media (prefers-color-scheme:dark){:root{--bg:#17120e;--card:#221b15;--ink:#f3eadd;--mut:#b3a594;--acc:#e8844f;--line:#3a2f25}}
+:root[data-theme=dark]{--bg:#17120e;--card:#221b15;--ink:#f3eadd;--mut:#b3a594;--acc:#e8844f;--line:#3a2f25}
+:root[data-theme=light]{--bg:#f6f1e8;--card:#fffdf8;--ink:#241c15;--mut:#6f6255;--acc:#a8471f;--line:#e0d5c4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}h1{margin:.2em 0;font-size:1.7rem;color:var(--acc)}h2{font-size:1.1rem;margin:0 0 8px}
+p{color:var(--mut);margin:.3em 0}section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+label{display:block;font-size:.85rem;color:var(--mut);margin-top:8px}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px;width:100%}
+input[type=range]{padding:0;border:0}
+button{cursor:pointer}button.p{background:var(--acc);color:var(--card);border:0;font-weight:700;margin-top:12px}button:disabled{opacity:.5}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}pre{overflow-x:auto;font:13px/1.35 ui-monospace,monospace;margin:0}
+#notas{display:flex;flex-wrap:wrap;gap:6px}#notas button{width:auto;padding:6px 9px;font-size:.85rem;line-height:1.2}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Melody</h1>
+<p>Sube un audio corto (20 a 30 s) donde el requinto suene <b>sin otros instrumentos</b>. Detecta una o dos voces; todavía no separa la guitarra de una canción completa.</p>
+<section>
+<label for="file">Audio o video</label><input type="file" id="file" accept="audio/*,video/*">
+<div class="g">
+<div><label for="voces">Voces</label><select id="voces"><option value="1">Una (requinto)</option><option value="2">Dos (terceras, etc.)</option></select></div>
+<div><label for="ini">Desde (segundo)</label><input type="number" id="ini" value="0" min="0"></div>
+<div><label for="dur">Duración (máx. 60)</label><input type="number" id="dur" value="30" min="1" max="60"></div>
+<div><label for="afi">Afinación</label><select id="afi"><option value="0">Estándar</option><option value="-1">Medio tono abajo</option><option value="-2">Un tono abajo</option></select></div>
+<div><label for="cej">Cejilla (traste)</label><input type="number" id="cej" value="0" min="0" max="9"></div>
+</div>
+<label for="sens">Ignorar ruido (más a la derecha, menos notas falsas)</label><input type="range" id="sens" min="1" max="8" value="5">
+<button class="p" id="go">Sacar tablatura</button>
+<p id="msg" role="status"></p>
+</section>
+<div id="res" hidden>
+<section><h2>Tablatura</h2><pre id="tab"></pre>
+<div class="g"><button class="p" id="play">Escuchar lo detectado</button><button class="p" id="copy">Copiar</button></div></section>
+<section><h2>Notas</h2><p>Toca una nota para moverla a otra cuerda.</p><div id="notas"></div></section>
+</div>
+</main>
+<script src="core.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
